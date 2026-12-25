@@ -54,6 +54,7 @@ for (const file of jobs) {
         [0.02, 0.1, 0.86]
       ])
       .linear([0.95, 0.925, 0.89], [12, 18, 17]);
+    if (spec.late) image = sharp(await image.toBuffer()).linear([1.14, 1.04, 0.8], [2, 0, 4]);
   }
   const flat = await image.png().toBuffer();
   for (const size of photoWidths) {

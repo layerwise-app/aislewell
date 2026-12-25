@@ -16,7 +16,7 @@ export const story: StoryPart[] = [
       'Maya came to Fennel Island for a single afternoon. The land trust wanted to know how many of the old pear trees were still alive, and Maya, who looks after orchards for a living, said it would take her four hours. There were 212 trees. At a quarter past five she was standing under number 209, and the last boat was leaving.',
       'Elliot was the deckhand. The passenger log said eleven out and he had ten back, so he held the boat for eleven minutes, which the ferry had not done since 1988. Then he had to let it go. He wrote her name in the log under “Remaining,” where it still is.'
     ],
-    photos: ['orchard-rows']
+    photos: ['orchard-tree']
   },
   {
     when: 'The next morning',

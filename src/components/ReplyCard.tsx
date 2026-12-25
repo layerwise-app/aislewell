@@ -2,6 +2,8 @@ import { useServerFn } from '@tanstack/react-start';
 import { type CSSProperties, type FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { wedding } from '~/config/wedding';
 import pears from '~/illustrations/pear-half.svg?raw';
+import slotNo from '~/illustrations/slot-no.svg?raw';
+import slotYes from '~/illustrations/slot-yes.svg?raw';
 import stampNo from '~/illustrations/stamp-no.svg?raw';
 import stampYes from '~/illustrations/stamp-yes.svg?raw';
 import { coupleNames, eventById, events, mainEvent, mealById, placeById } from '~/lib/events';
@@ -330,6 +332,7 @@ export function ReplyCard({ invitation, access, closed }: { invitation: Invitati
                               checked={value === option}
                               onChange={() => answer([g.id], event.id, option)}
                             />
+                            <Drawing svg={option === 'yes' ? slotYes : slotNo} className='reply-slot' />
                             <span className='reply-option'>{option === 'yes' ? 'Will be there' : 'Can’t come'}</span>
                             {value === option ? (
                               <span className='stamp' aria-hidden='true'>

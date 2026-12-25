@@ -10,6 +10,8 @@ export type Photo = {
   zoom?: number;
   /** Prints in one ink instead of full colour. Good for old pictures. */
   mono?: boolean;
+  /** Warms the light, for a picture taken nearer noon than the wedding. */
+  late?: boolean;
   alt: string;
   caption?: string;
   credit: { by: string; source: string; url: string; license: string };
@@ -117,9 +119,21 @@ export const photos = {
   },
   'orchard-rows': {
     ratio: [3, 2],
-    alt: 'Rows of pear trees heavy with fruit on either side of a dirt track, with low hills beyond',
-    caption: 'The track down through the pears.',
-    credit: commons('Alexkom000', '2026-08-24_Pear_orchard_in_%C3%93bidos.jpg', 'CC BY 4.0')
+    focus: [0.717, 0.7165],
+    zoom: 1.765,
+    late: true,
+    alt: 'A row of old pear trees heavy with yellow fruit, standing in long golden grass',
+    caption: 'The orchard in September. The oldest tree is on the left.',
+    credit: commons('Alexkom000', '2026-07-19_Pear_orchards_in_Bombarral.jpg', 'CC BY 4.0')
+  },
+  'orchard-tree': {
+    ratio: [3, 2],
+    focus: [0.2, 0.645],
+    zoom: 2.5,
+    late: true,
+    alt: 'Dozens of ripe yellow pears hanging among the dark leaves of two old pear trees',
+    caption: 'Number 209, or possibly 208.',
+    credit: commons('Alexkom000', '2026-07-19_Pear_orchards_in_Bombarral.jpg', 'CC BY 4.0')
   },
   pears: {
     ratio: [5, 4],

@@ -118,6 +118,7 @@ function Travel() {
                 className={s.drawing === 'stay-house' ? 'plate-butter' : s.drawing === 'stay-cabins' ? 'plate-ink' : ''}
               />
               <div>
+                <Drawing svg={drawings[s.drawing]} className='stay-art' />
                 <h3 className='h2 stay-name'>{at.name}</h3>
                 <p className='mt-3'>
                   {s.price}. {at.walk} minutes’ walk from the ferry.
@@ -141,7 +142,6 @@ function Travel() {
                   </a>
                 </p>
               </div>
-              <Drawing svg={drawings[s.drawing]} className='stay-art' />
             </article>
           );
         })}

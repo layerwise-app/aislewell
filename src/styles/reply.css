@@ -99,20 +99,33 @@
     cursor: pointer;
   }
   .reply-option {
-    padding: 0.2rem 0.1rem;
-    border-bottom: 1.5px solid transparent;
-    transition:
-      border-color 0.15s,
-      opacity 0.15s;
+    position: relative;
+    line-height: 1.2;
+    transition: opacity 0.15s;
+    pointer-events: none;
   }
-  .reply-answer:hover .reply-option {
-    border-color: var(--persimmon);
+  /* The printed place for each stamp. */
+  .reply-slot {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--ink) 58%, var(--sheet));
+    transition: color 0.15s;
+    pointer-events: none;
+  }
+  .reply-slot > svg {
+    width: 9.2rem;
+    max-width: 100%;
+  }
+  .reply-answer:hover .reply-slot {
+    color: var(--ember);
   }
   .reply-answer:has(:focus-visible) {
     outline: 3px solid var(--ember);
     outline-offset: -2px;
   }
-  .reply-answer:has(:checked) .reply-option {
+  .reply-answer:has(:checked) :is(.reply-option, .reply-slot) {
     opacity: 0;
   }
   .reply-answers:has(:checked) .reply-answer:not(:has(:checked)) .reply-option {
@@ -246,7 +259,8 @@
     .reply-sent-art {
       width: 6rem;
     }
-    .stamp .drawing {
+    .stamp .drawing,
+    .reply-slot > svg {
       width: 8.4rem;
     }
   }

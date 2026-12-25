@@ -555,17 +555,10 @@
   .stay-name {
     font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
   }
+  /* In the text column, above the name, so it can't land on any words. */
   .stay-art {
-    position: absolute;
-    right: 0;
-    bottom: -1.5rem;
-    width: 11rem;
-  }
-  .stay:nth-of-type(even) .stay-art {
-    right: auto;
-    left: 0;
-    bottom: auto;
-    top: 0;
+    width: clamp(7.5rem, 13vw, 10.5rem);
+    margin-bottom: 1.4rem;
   }
   .good-to-know {
     margin-top: var(--gap);
@@ -582,9 +575,6 @@
     .timetable {
       grid-template-columns: minmax(0, 1fr);
       max-width: 34rem;
-    }
-    .stay .stay-art {
-      display: none;
     }
   }
   @media (max-width: 52rem) {
@@ -613,17 +603,63 @@
     .map {
       margin-inline: calc(0.875rem - var(--edge));
     }
+    /* The map stays at the top of the screen and the directions at the bottom,
+       with the list scrolling between them, so a choice always shows. */
+    .map {
+      --map-width: min(100vw - 1.75rem - 2px, 54svh);
+      display: block;
+    }
+    .map-sheet {
+      height: calc(var(--map-width) * 0.77);
+      justify-items: center;
+      border-bottom: 1px solid var(--ink);
+    }
+    .map-paper {
+      width: var(--map-width);
+    }
     .map-side {
+      display: flex;
+      flex-direction: column;
       border-left: 0;
-      border-top: 1px solid var(--ink);
     }
     .map-detail {
-      min-height: 13.6rem;
+      order: 1;
+      min-height: 10.6rem;
+      padding: 0.9rem 1.25rem 1rem;
+      border-top: 1px solid var(--ink);
+      border-bottom: 0;
+      font-size: var(--size-small);
+      line-height: 1.45;
+    }
+    .map-detail .mt-2 {
+      margin-top: 0.3rem;
+    }
+    .map-walktime {
+      margin-top: 0.15rem;
+    }
+    /* Keeps a row reached by keyboard clear of the map and the directions. */
+    .map-group button {
+      scroll-margin: calc(var(--map-width) * 0.77 + 0.5rem) 0 11.5rem;
     }
     .map-pin span {
       width: 1.7rem;
       height: 1.7rem;
       font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 52rem) and (min-height: 28rem) {
+    .map-sheet {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+  }
+  @media (max-width: 52rem) and (min-height: 38rem) {
+    .map-detail {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
     }
   }
 

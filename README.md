@@ -76,7 +76,7 @@ The island is drawn by `scenes.island` in `scripts/draw/index.mjs`. Change its o
 3. Run `pnpm photos couple-embrace`. This crops it, gives it the same tone as the others, and saves four sizes. Add `--plain` to keep its own colors.
 4. In `src/config/photos.ts`, rewrite its `alt` (what the picture shows, for people who can't see it), its `caption`, and its `credit`.
 
-If the crop is off, change `focus` (the point to keep in the middle, from `[0, 0]` at the top left to `[1, 1]` at the bottom right) or `zoom`, and run the command again. Your originals stay on your computer; Git ignores them.
+If the crop is off, change `focus` (the point to keep in the middle, from `[0, 0]` at the top left to `[1, 1]` at the bottom right) or `zoom`, and run the command again. `late: true` warms the light of a picture taken around noon. Your originals stay on your computer; Git ignores them.
 
 **A photo instead of a drawing.** Drawings appear in the pages as `<Drawing svg={boathouse} />`. Replace one with `<Photo name='boathouse' sizes='28rem' />`, importing `Photo` from `~/components/Photo`. For the drawings above the weekend's three programs, that line is in `src/routes/weekend.tsx`. To add a photo rather than replace one, add an entry to `src/config/photos.ts` first.
 
@@ -131,7 +131,8 @@ Built with TanStack Start, React, Tailwind CSS, Better Auth, and a D1 database t
 | `landing` | Jp Valery | [Burst](https://burst.shopify.com/photos/fishing-wharf-lobster-traps-and-loader) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `ferry-1949` | Sture David Lundström | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kusttrafik_Turisten_1949.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `boathouse` | W.carter | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Holma_Boat_Club_by_the_light_of_the_moon.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `orchard-rows` | Alexkom000 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2026-08-24_Pear_orchard_in_%C3%93bidos.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `orchard-rows` | Alexkom000 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2026-07-19_Pear_orchards_in_Bombarral.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `orchard-tree` | Alexkom000 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2026-07-19_Pear_orchards_in_Bombarral.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `pears` | Hugh Nelson | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500px_photo_%2855877858%29.jpeg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | `sheds` | David Castor | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sj%C3%B6bodar_i_Barsta_11_juli_2024.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `food-mussels` | Michele Krozser | [Burst](https://burst.shopify.com/photos/shellfish-pasta-pizza-and-italian-food) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |

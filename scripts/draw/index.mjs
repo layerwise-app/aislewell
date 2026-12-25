@@ -1511,6 +1511,22 @@ scenes['stamp-no'] = () => {
       poly(box(12, 14, 176, 48), { w: 1.4, color: 'currentColor' })
   );
 };
+// The same two shapes printed thin on the reply card, waiting for a stamp.
+scenes['slot-yes'] = () => {
+  seed(81);
+  return svg(
+    200,
+    76,
+    ink(
+      oval(95, 34).map(([x, y]) => [x + 100, y + 38]),
+      { closed: true, w: 1.8, color: 'currentColor', wobble: 1 }
+    )
+  );
+};
+scenes['slot-no'] = () => {
+  seed(82);
+  return svg(200, 76, poly(box(6, 8, 188, 60), { w: 1.8, color: 'currentColor' }));
+};
 scenes.postmark = () => {
   seed(83);
   let b =
