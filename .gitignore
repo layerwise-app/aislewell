@@ -21,3 +21,7 @@ dist
 
 # Code of an app being moved into this project; reference only
 /migration-source/
+
+# Original pictures; `pnpm photos` prepares the published sizes
+/photos/*
+!/photos/README.md

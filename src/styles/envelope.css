@@ -1,0 +1,187 @@
+@layer components {
+  .env-lock {
+    overflow: hidden;
+  }
+  .env-landing #hero-card {
+    visibility: hidden;
+  }
+  .env {
+    outline: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+  }
+  .env-ground {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+  }
+  .env-skip {
+    position: absolute;
+    z-index: 10;
+    right: var(--edge);
+    top: 1.4rem;
+    min-height: 2.75rem;
+  }
+  .env[data-state='opening'] .env-skip {
+    opacity: 0;
+  }
+  .env-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 6vh;
+  }
+  .env-group {
+    position: relative;
+    width: min(38rem, 90vw);
+    will-change: transform;
+  }
+  .env-button {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+  }
+  .env-button:focus-visible {
+    outline-offset: 10px;
+  }
+  .env[data-state='opening'] .env-button {
+    visibility: hidden;
+  }
+  .env-body {
+    position: relative;
+    aspect-ratio: 7 / 4.7;
+    perspective: 1400px;
+    visibility: hidden;
+  }
+  .env[data-state='opening'] .env-body {
+    visibility: visible;
+  }
+  .env-face {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    background: var(--ink);
+    color: var(--sheet);
+    transition:
+      translate 0.25s var(--settle),
+      rotate 0.25s var(--settle),
+      box-shadow 0.25s var(--settle);
+  }
+  .env-face::before {
+    content: '';
+    position: absolute;
+    inset: 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--blush) 45%, transparent);
+  }
+  .env-button:hover ~ .env-face {
+    translate: -4px -6px;
+    rotate: -0.6deg;
+    box-shadow: 9px 11px 0 var(--persimmon);
+  }
+  .env-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .env-lining {
+    position: absolute;
+    inset: 3% 2.5% 0;
+    background: var(--butter) 0 0 / 5.2rem;
+  }
+  /* Open at the top, cut off at the envelope's lower edge. */
+  .env-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    clip-path: inset(-300vh -100vw 0);
+  }
+  .env-card {
+    position: absolute;
+    top: 7%;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    color: var(--sheet);
+    background: linear-gradient(#184d39, #184d39);
+    clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-front::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    clip-path: polygon(0 100%, 50% 47%, 100% 100%, 98.6% 100%, 50% 48.2%, 1.4% 100%);
+    opacity: 0.55;
+  }
+  .env-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 62%;
+    z-index: 5;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .env-flap > div {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0, 100% 0, 51.5% 97.5%, 50% 100%, 48.5% 97.5%);
+    backface-visibility: hidden;
+  }
+  .env-flap-out {
+    background: var(--ink);
+  }
+  .env-flap-in {
+    background: var(--butter) 0 0 / 5.2rem;
+    transform: rotateX(180deg);
+  }
+  .env-flap > .env-flap-in {
+    clip-path: polygon(0 100%, 100% 100%, 51.5% 2.5%, 50% 0, 48.5% 2.5%);
+  }
+  .env-address {
+    position: absolute;
+    left: 13%;
+    right: 10%;
+    top: 47%;
+    font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  }
+  .env-address em {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.1rem, 8.6vw, 3.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .env-postage {
+    position: absolute;
+    top: 9%;
+    right: 6%;
+    width: 16%;
+    rotate: 2.5deg;
+  }
+  .env-postmark {
+    --ink: var(--blush);
+    position: absolute;
+    top: 13%;
+    right: 15%;
+    width: 33%;
+    rotate: -7deg;
+    opacity: 0.9;
+  }
+  .env-hint {
+    margin-top: 1.8rem;
+    font: italic 400 1.6rem / 1 var(--font-display);
+  }
+}

@@ -1,0 +1,253 @@
+@layer components {
+  .reply {
+    position: relative;
+    max-width: 54rem;
+    margin-inline: auto;
+    padding: clamp(0.5rem, 1.2vw, 0.9rem);
+    background: var(--sheet);
+    border: 1px solid var(--ink);
+    outline: none;
+    scroll-margin-top: 1rem;
+    box-shadow: 10px 10px 0 var(--butter);
+  }
+  .reply-rule {
+    border: 1px solid var(--persimmon);
+    padding: clamp(1.4rem, 5vw, 3.6rem) clamp(1rem, 5vw, 3.6rem);
+  }
+  .reply-line {
+    margin-top: 0.7rem;
+    font: 400 clamp(2.1rem, 1.4rem + 3.2vw, 3.7rem) / 1.02 var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  /* Two lines are kept free, so answers below don't move as the words change. */
+  .reply-top .reply-line {
+    min-height: 2.04em;
+    display: flex;
+    align-items: flex-end;
+  }
+  .tone-yes,
+  .tone-mixed {
+    font-style: italic;
+    color: var(--persimmon);
+  }
+  .reply-note {
+    min-height: 1.7rem;
+    margin-top: 0.6rem;
+  }
+
+  .reply-event {
+    position: relative;
+    margin-top: 2.4rem;
+  }
+  .reply-event legend {
+    width: 100%;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--ink);
+  }
+  .reply-event-name {
+    display: block;
+    font: 400 var(--size-h3) / 1.1 var(--font-display);
+  }
+  .reply-event-when {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  .reply-all {
+    display: block;
+    min-height: 2.75rem;
+    padding-top: 0.5rem;
+    font-size: var(--size-small);
+  }
+  .reply-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.5rem;
+  }
+  .reply-name {
+    font: italic 400 1.6rem / 1.15 var(--font-display);
+    overflow-wrap: anywhere;
+  }
+  .reply-blank {
+    display: inline-block;
+    min-width: 9rem;
+    border-bottom: 1.5px dotted var(--ink);
+    color: var(--moss);
+  }
+  .reply-answers {
+    display: grid;
+    grid-template-columns: 10rem 9rem;
+    gap: 0.5rem;
+  }
+  .reply-answer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    cursor: pointer;
+  }
+  .reply-answer input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .reply-option {
+    padding: 0.2rem 0.1rem;
+    border-bottom: 1.5px solid transparent;
+    transition:
+      border-color 0.15s,
+      opacity 0.15s;
+  }
+  .reply-answer:hover .reply-option {
+    border-color: var(--persimmon);
+  }
+  .reply-answer:has(:focus-visible) {
+    outline: 3px solid var(--ember);
+    outline-offset: -2px;
+  }
+  .reply-answer:has(:checked) .reply-option {
+    opacity: 0;
+  }
+  .reply-answers:has(:checked) .reply-answer:not(:has(:checked)) .reply-option {
+    color: var(--moss);
+  }
+  .stamp {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ember);
+    transform: rotate(var(--tilt));
+    animation: stamp 0.3s cubic-bezier(0.3, 0, 0.2, 1) both;
+    pointer-events: none;
+    /* Uneven inking */
+    mask:
+      radial-gradient(circle at 22% 30%, #000 55%, rgb(0 0 0 / 0.72) 100%),
+      radial-gradient(circle at 80% 70%, rgb(0 0 0 / 0.7), #000 40%);
+    mask-composite: intersect;
+  }
+  .is-no .stamp {
+    color: var(--ink);
+  }
+  .stamp > * {
+    grid-area: 1 / 1;
+  }
+  .stamp .drawing {
+    width: 9.2rem;
+    max-width: 100%;
+  }
+  .stamp > span:last-child {
+    font: 700 1.12rem / 1 var(--font-display);
+    letter-spacing: 0.01em;
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: rotate(calc(var(--tilt) - 7deg)) scale(1.7);
+    }
+    55% {
+      opacity: 1;
+      transform: rotate(var(--tilt)) scale(0.93);
+    }
+    100% {
+      transform: rotate(var(--tilt)) scale(1);
+    }
+  }
+
+  .reply-table,
+  .reply-extras {
+    margin-top: 2.8rem;
+  }
+  .reply-plate {
+    padding-block: 1.4rem 1.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .meals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0 1.5rem;
+  }
+  .meal {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    padding-block: 0.65rem;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .meal strong {
+    display: block;
+    font-weight: 600;
+  }
+  .meal input {
+    appearance: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.05rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+  .meal:hover input {
+    background: var(--blush);
+  }
+  .meal input:checked {
+    background: radial-gradient(circle, var(--persimmon) 0 56%, transparent 60%);
+  }
+  .reply-extras {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .reply-check {
+    margin-top: 1rem;
+    border-top: 1px solid var(--ink);
+  }
+  .reply-check > div {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0.2rem 1.5rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .reply-check dt {
+    font: italic 400 1.45rem / 1.2 var(--font-display);
+    overflow-wrap: anywhere;
+  }
+  .reply-check dd {
+    overflow-wrap: anywhere;
+  }
+  .reply-sent {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+  @media (max-width: 44rem) {
+    .reply {
+      box-shadow: 0 10px 0 var(--butter);
+    }
+    .reply-row {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 0.8rem 0.4rem;
+    }
+    .reply-answers {
+      grid-template-columns: 1.1fr 1fr;
+    }
+    .reply-check > div,
+    .reply-sent {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reply-sent-art {
+      width: 6rem;
+    }
+    .stamp .drawing {
+      width: 8.4rem;
+    }
+  }
+}

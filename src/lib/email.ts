@@ -35,8 +35,7 @@ export type EmailErrorCode =
 
 // `id` is the message ID shown in the Layerwise app's email log.
 export type SendEmailResult =
-  | { data: { id: string }; error: null }
-  | { data: null; error: { code: EmailErrorCode; message: string } };
+  { data: { id: string }; error: null } | { data: null; error: { code: EmailErrorCode; message: string } };
 
 export interface ProjectEmailRpc {
   // Never throws for the errors above; check `error`.

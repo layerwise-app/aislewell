@@ -5,9 +5,7 @@ import { join } from 'node:path';
 // Miniflare keeps it in this folder; metadata.sqlite is its own bookkeeping.
 const stateDir = '.wrangler/state/v3/d1/miniflare-D1DatabaseObject';
 const databaseFile = existsSync(stateDir)
-  ? readdirSync(stateDir).find(
-      (name) => name.endsWith('.sqlite') && name !== 'metadata.sqlite'
-    )
+  ? readdirSync(stateDir).find((name) => name.endsWith('.sqlite') && name !== 'metadata.sqlite')
   : undefined;
 
 if (databaseFile) {

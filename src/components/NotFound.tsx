@@ -1,25 +1,26 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router';
+import pear from '~/illustrations/pear-half.svg?raw';
+import { Drawing } from './Drawing';
+import { Page } from './Site';
 
-export function NotFound({ children }: { children?: any }) {
+export function NotFound() {
   return (
-    <div className="space-y-2 p-2">
-      <div className="text-gray-600 dark:text-gray-400">
-        {children || <p>The page you are looking for does not exist.</p>}
+    <Page>
+      <div className='wrap page-head grid items-center gap-10 md:grid-cols-[1fr_16rem]'>
+        <div>
+          <h1 className='h1'>
+            This page <em className='hot'>missed the boat</em>
+          </h1>
+          <p className='lead mt-8 max-w-[34rem]'>
+            There’s nothing at this address. The invitation and everything about the weekend are still where you left
+            them.
+          </p>
+          <Link to='/' className='btn mt-8'>
+            Back to the invitation
+          </Link>
+        </div>
+        <Drawing svg={pear} className='w-40 md:w-full' />
       </div>
-      <p className="flex items-center gap-2 flex-wrap">
-        <button
-          onClick={() => window.history.back()}
-          className="bg-emerald-500 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Go back
-        </button>
-        <Link
-          to="/"
-          className="bg-cyan-600 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Start Over
-        </Link>
-      </p>
-    </div>
-  )
+    </Page>
+  );
 }

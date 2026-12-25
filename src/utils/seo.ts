@@ -1,3 +1,4 @@
+import { wedding } from '~/config/wedding';
 import { site, siteUrl } from '~/lib/site';
 
 type JsonLd = { [key: string]: unknown };
@@ -25,9 +26,10 @@ export function seo({
   image = site.image,
   imageAlt = image === site.image ? site.imageAlt : '',
   type = 'website',
-  noindex = false,
+  noindex: hidden = false,
   jsonLd
 }: SeoOptions) {
+  const noindex = hidden || wedding.switches.hideFromSearch;
   const url = path ? siteUrl(path) : undefined;
   const imageUrl = image ? siteUrl(image) : undefined;
 
@@ -40,16 +42,12 @@ export function seo({
     { property: 'og:type', content: type },
     { property: 'og:site_name', content: site.name },
     { property: 'og:title', content: title },
-    ...(description
-      ? [{ property: 'og:description', content: description }]
-      : []),
+    ...(description ? [{ property: 'og:description', content: description }] : []),
     ...(url ? [{ property: 'og:url', content: url }] : []),
     ...(imageUrl
       ? [
           { property: 'og:image', content: imageUrl },
-          ...(imageAlt
-            ? [{ property: 'og:image:alt', content: imageAlt }]
-            : []),
+          ...(imageAlt ? [{ property: 'og:image:alt', content: imageAlt }] : []),
           { name: 'twitter:image', content: imageUrl }
         ]
       : []),
@@ -58,9 +56,7 @@ export function seo({
       content: imageUrl ? 'summary_large_image' : 'summary'
     },
     { name: 'twitter:title', content: title },
-    ...(description
-      ? [{ name: 'twitter:description', content: description }]
-      : [])
+    ...(description ? [{ name: 'twitter:description', content: description }] : [])
   ];
 
   // A noindex page has no canonical address to point search engines at.

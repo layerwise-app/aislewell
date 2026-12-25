@@ -1,140 +1,408 @@
 @import 'tailwindcss' source('../');
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 @import './design-system.css';
-
-@custom-variant dark (&:is(.dark *));
-
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-size: var(--font-size, 1rem);
-    font-weight: var(--font-weight-body, 400);
-    letter-spacing: var(--letter-spacing);
-  }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: var(--font-weight-heading, 600);
-  }
-  html {
-    @apply font-sans;
-  }
-}
-
-@layer base {
-  html {
-    color-scheme: light dark;
-  }
-
-  .using-mouse * {
-    outline: none !important;
-  }
-}
+@import './home.css';
+@import './envelope.css';
+@import './reply.css';
+@import './pages.css';
+@import './dashboard.css';
 
 @theme inline {
   --font-heading: var(--font-display);
   --font-sans: var(--font-body);
-  --font-mono: var(--font-code, ui-monospace, SFMono-Regular, Menlo, monospace);
-  --tracking-tighter: calc(var(--letter-spacing, 0em) - 0.05em);
-  --tracking-tight: calc(var(--letter-spacing, 0em) - 0.025em);
-  --tracking-normal: var(--letter-spacing, 0em);
-  --tracking-wide: calc(var(--letter-spacing, 0em) + 0.025em);
-  --tracking-wider: calc(var(--letter-spacing, 0em) + 0.05em);
-  --tracking-widest: calc(var(--letter-spacing, 0em) + 0.1em);
-  --text-xs: calc(var(--font-size, 1rem) * 0.75);
-  --text-sm: calc(var(--font-size, 1rem) * 0.875);
-  --text-base: var(--font-size, 1rem);
-  --text-lg: calc(var(--font-size, 1rem) * 1.125);
-  --text-xl: calc(var(--font-size, 1rem) * 1.25);
-  --text-2xl: calc(var(--font-size, 1rem) * 1.5);
-  --text-3xl: calc(var(--font-size, 1rem) * 1.875);
-  --text-4xl: calc(var(--font-size, 1rem) * 2.25);
-  --text-5xl: calc(var(--font-size, 1rem) * 3);
-  --text-6xl: calc(var(--font-size, 1rem) * 3.75);
-  --text-7xl: calc(var(--font-size, 1rem) * 4.5);
-  --text-8xl: calc(var(--font-size, 1rem) * 6);
-  --text-9xl: calc(var(--font-size, 1rem) * 8);
-  --font-weight-normal: var(--font-weight-body, 400);
-  --font-weight-semibold: var(--font-weight-heading, 600);
-  --font-weight-bold: max(700, var(--font-weight-heading, 600));
-  --shadow-2xs: var(--shadow-2xs, 0 1px rgb(0 0 0 / 0.05));
-  --shadow-xs: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  --shadow-sm: var(
-    --shadow-sm,
-    0 1px 3px 0 rgb(0 0 0 / 0.1),
-    0 1px 2px -1px rgb(0 0 0 / 0.1)
-  );
-  --shadow: var(
-    --shadow,
-    0 1px 3px 0 rgb(0 0 0 / 0.1),
-    0 1px 2px -1px rgb(0 0 0 / 0.1)
-  );
-  --shadow-md: var(
-    --shadow-md,
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1)
-  );
-  --shadow-lg: var(
-    --shadow-lg,
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1)
-  );
-  --shadow-xl: var(
-    --shadow-xl,
-    0 20px 25px -5px rgb(0 0 0 / 0.1),
-    0 8px 10px -6px rgb(0 0 0 / 0.1)
-  );
-  --shadow-2xl: var(--shadow-2xl, 0 25px 50px -12px rgb(0 0 0 / 0.25));
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+  --font-mono: var(--font-code);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: var(--radius);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: only light;
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 2rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--size-body) / 1.62 var(--font-body);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ember);
+    outline-offset: 3px;
+  }
+  button,
+  summary,
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  ::selection {
+    background: var(--butter);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: calc(76rem + 2 * var(--edge));
+    margin-inline: auto;
+    padding-inline: var(--edge);
+  }
+  .h1 {
+    font: 400 var(--size-h1) / 0.92 var(--font-display);
+    letter-spacing: -0.022em;
+  }
+  .h2 {
+    font: 400 var(--size-h2) / 1 var(--font-display);
+    letter-spacing: -0.016em;
+  }
+  .h3 {
+    font: 400 var(--size-h3) / 1.1 var(--font-display);
+    letter-spacing: -0.008em;
+  }
+  .lead {
+    font-size: var(--size-lead);
+    line-height: 1.5;
+  }
+  .small {
+    font-size: var(--size-small);
+    line-height: 1.55;
+  }
+  .soft {
+    color: var(--moss);
+  }
+  .hot {
+    color: var(--persimmon);
+  }
+  em,
+  .italic-face {
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+  .stack > * + * {
+    margin-top: 1.1em;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--persimmon);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    transition:
+      color 0.15s,
+      text-decoration-thickness 0.15s;
+  }
+  .link:hover {
+    color: var(--ember);
+    text-decoration-thickness: 3px;
+  }
+
+  /* Pressed ink: hovering shows the second plate sitting slightly off. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    padding: 0.7rem 1.6rem;
+    background: var(--ink);
+    color: var(--sheet);
+    border: 1px solid var(--ink);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      box-shadow 0.18s var(--settle),
+      transform 0.18s var(--settle);
+  }
+  .btn:hover:not(:disabled) {
+    box-shadow: 5px 5px 0 var(--persimmon);
+    transform: translate(-2px, -2px);
+  }
+  .btn:active:not(:disabled) {
+    box-shadow: none;
+    transform: none;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .drawing {
+    display: block;
+  }
+  .drawing > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* A photograph printed into the sheet: a flat plate of colour shows along
+     two edges, and the trim is a little uneven. */
+  .print {
+    position: relative;
+    margin: 0;
+  }
+  .print-frame {
+    position: relative;
+    display: block;
+  }
+  .print-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(var(--plate-x, -9px), var(--plate-y, 9px));
+    background: var(--plate, var(--persimmon));
+    clip-path: polygon(0.4% 0.3%, 99.6% 0, 100% 99.5%, 0 100%);
+  }
+  .print-frame img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--blush);
+    clip-path: polygon(0 0.5%, 34% 0, 99.7% 0.4%, 100% 58%, 99.5% 99.6%, 48% 100%, 0.4% 99.4%, 0.1% 40%);
+  }
+  .print figcaption {
+    margin-top: 1.35rem;
+    max-width: 26rem;
+    font: italic 400 1.2rem / 1.3 var(--font-display);
+  }
+  .plate-butter {
+    --plate: var(--butter);
+  }
+  .plate-ink {
+    --plate: var(--ink);
+  }
+  .plate-blush {
+    --plate: var(--blush);
+  }
+  .plate-right {
+    --plate-x: 9px;
+  }
+
+  /* Header and footer */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 90;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .masthead {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+  }
+  .monogram {
+    font: 400 1.85rem / 1 var(--font-display);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    font-size: 1rem;
+  }
+  .nav a:not(.btn) {
+    padding-block: 0.5rem;
+    background: linear-gradient(var(--persimmon), var(--persimmon)) 0 calc(100% - 0.35rem) / 0 2px no-repeat;
+    transition: background-size 0.2s var(--settle);
+  }
+  .nav a:not(.btn):hover,
+  .nav a[aria-current='page'] {
+    background-size: 100% 2px;
+  }
+  .nav .btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+  }
+  .menu-button {
+    display: none;
+  }
+  @media (max-width: 52rem) {
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 1.1rem;
+      border: 1px solid var(--ink);
+      font-weight: 600;
+    }
+    .nav {
+      display: none;
+    }
+    .menu[open] {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 1.35rem var(--edge) 2rem;
+      background: var(--ink);
+      color: var(--sheet);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .menu .menu-button {
+      border-color: var(--sheet);
+    }
+    .menu ul a {
+      display: block;
+      padding: 0.6rem 0;
+      font: 400 2.6rem / 1.05 var(--font-display);
+      border-bottom: 1px solid color-mix(in srgb, var(--sheet) 30%, transparent);
+    }
+    .menu ul a[aria-current='page'] {
+      font-style: italic;
+      color: var(--butter);
+    }
+    .menu :focus-visible {
+      outline-color: var(--butter);
+    }
+  }
+
+  .footer {
+    border-top: 1px solid var(--ink);
+    margin-top: var(--gap);
+    padding-block: 2.5rem 3rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem 3rem;
+    align-items: end;
+  }
+  @media (max-width: 40rem) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .page-head {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
+  }
+
+  /* Form fields: a line to write on, not a box. */
+  .field {
+    display: block;
+  }
+  .field > span,
+  .label {
+    display: block;
+    font-weight: 600;
+    font-size: var(--size-small);
+  }
+  .input {
+    display: block;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.45rem 0.1rem;
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+  textarea.input {
+    min-height: 5.5rem;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .input::placeholder {
+    color: var(--moss);
+    opacity: 1;
+  }
+  .input:focus {
+    outline: none;
+    border-bottom-color: var(--ember);
+    box-shadow: 0 2px 0 var(--ember);
+    background: color-mix(in srgb, var(--butter) 28%, transparent);
+  }
+  .error {
+    color: var(--ember);
+    font-weight: 600;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .masthead nav,
+  .footer,
+  .menu-button {
+    display: none !important;
+  }
 }

@@ -1,53 +1,30 @@
-import {
-  ErrorComponent,
-  Link,
-  rootRouteId,
-  useMatch,
-  useRouter,
-} from '@tanstack/react-router'
-import type { ErrorComponentProps } from '@tanstack/react-router'
+import { type ErrorComponentProps, Link, useRouter } from '@tanstack/react-router';
+import { useEffect } from 'react';
+import { wedding } from '~/config/wedding';
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
-  const router = useRouter()
-  const isRoot = useMatch({
-    strict: false,
-    select: (state) => state.id === rootRouteId,
-  })
-
-  console.error(error)
-
+  const router = useRouter();
+  useEffect(() => console.error(error), [error]);
   return (
-    <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
-      <ErrorComponent error={error} />
-      <div className="flex gap-2 items-center flex-wrap">
-        <button
-          onClick={() => {
-            router.invalidate()
-          }}
-          className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-        >
-          Try Again
+    <main className='wrap page-head'>
+      <h1 className='h1'>
+        Something <em className='hot'>slipped</em>
+      </h1>
+      <p className='lead mt-8 max-w-[34rem]'>
+        This page didn’t load. Try it again, and if it keeps happening, write to{' '}
+        <a className='link' href={`mailto:${wedding.contactEmail}`}>
+          {wedding.contactEmail}
+        </a>
+        .
+      </p>
+      <div className='mt-8 flex flex-wrap gap-4'>
+        <button type='button' className='btn' onClick={() => router.invalidate()}>
+          Try again
         </button>
-        {isRoot ? (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-          >
-            Home
-          </Link>
-        ) : (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
-            onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
-            }}
-          >
-            Go Back
-          </Link>
-        )}
+        <Link to='/' className='btn btn-line'>
+          Back to the invitation
+        </Link>
       </div>
-    </div>
-  )
+    </main>
+  );
 }

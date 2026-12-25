@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { wedding } from '~/config/wedding';
 import { siteUrl } from '~/lib/site';
 
 // Signed-in pages and the API stay out of search. Public pages that shouldn't
@@ -10,8 +11,10 @@ export const Route = createFileRoute('/robots.txt')({
         new Response(
           [
             'User-agent: *',
+            // A hidden site stays crawlable so that search engines can read the
+            // noindex tag on each page; blocking them here would hide the tag.
             'Disallow: /api/',
-            'Disallow: /dashboard',
+            ...(wedding.switches.hideFromSearch ? [] : ['Disallow: /dashboard']),
             '',
             `Sitemap: ${siteUrl('/sitemap.xml')}`,
             ''

@@ -1,98 +1,67 @@
-import { createFileRoute, Link, redirect } from '@tanstack/react-router';
-import { Badge } from '~/components/ui/badge';
-import { Button } from '~/components/ui/button';
+import { createFileRoute, Outlet, redirect, useRouter } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { useMemo } from 'react';
+import { type DeskActions, DeskShell } from '~/components/desk/desk';
+import { signOut } from '~/lib/auth-client';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '~/components/ui/card';
-import { getAuthSession } from '~/lib/auth.functions';
+  deleteHouseholdFn,
+  getGuestBook,
+  importGuestListFn,
+  replaceLinkFn,
+  saveHouseholdFn,
+  sendInvitationsFn,
+  sendRemindersFn,
+  whoIsSignedIn
+} from '~/server/dashboard.functions';
 import { seo } from '~/utils/seo';
 
-const createdAtFormatter = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZone: 'UTC',
-  timeZoneName: 'short'
-});
-
 export const Route = createFileRoute('/dashboard')({
-  beforeLoad: async () => {
-    const session = await getAuthSession();
-    if (!session) {
-      throw redirect({ to: '/sign-in' });
-    }
-
-    return { user: session.user };
+  // This only decides which page to show. Every server function checks again.
+  beforeLoad: async ({ cause }) => {
+    // Moving between dashboard screens, or opening a household, needs no wait.
+    if (cause !== 'stay' && !(await whoIsSignedIn())) throw redirect({ to: '/sign-in' });
   },
-  head: () =>
-    seo({
-      title: 'Dashboard',
-      description: 'View your account information',
-      noindex: true
-    }),
-  component: DashboardPage
+  loader: async () => {
+    try {
+      return await getGuestBook();
+    } catch (error) {
+      // Signed out in another tab, perhaps.
+      if (!(await whoIsSignedIn())) throw redirect({ to: '/sign-in' });
+      throw error;
+    }
+  },
+  head: () => seo({ title: 'Your guest list', noindex: true }),
+  component: Dashboard
 });
 
-function DashboardPage() {
-  const { user } = Route.useRouteContext();
-  const createdAt = createdAtFormatter.format(new Date(user.createdAt));
-
+function Dashboard() {
+  const book = Route.useLoaderData();
+  const router = useRouter();
+  const save = useServerFn(saveHouseholdFn);
+  const remove = useServerFn(deleteHouseholdFn);
+  const replaceLink = useServerFn(replaceLinkFn);
+  const importList = useServerFn(importGuestListFn);
+  const invite = useServerFn(sendInvitationsFn);
+  const remind = useServerFn(sendRemindersFn);
+  const actions = useMemo<DeskActions>(
+    () => ({
+      save: (data) => save({ data }),
+      remove: (id) => remove({ data: { id } }),
+      replaceLink: (id) => replaceLink({ data: { id } }),
+      importList: (text) => importList({ data: { text } }),
+      invite: (ids) => invite({ data: { ids } }),
+      remind: (ids) => remind({ data: { ids } }),
+      refresh: () => router.invalidate(),
+      signOut: async () => {
+        await signOut();
+        window.location.assign('/');
+      }
+    }),
+    [save, remove, replaceLink, importList, invite, remind, router]
+  );
   return (
-    <div className='min-h-[100dvh] bg-muted/30'>
-      <header className='border-b bg-background'>
-        <div className='container mx-auto flex h-16 items-center justify-between px-6 sm:px-8'>
-          <Link to='/' className='font-semibold tracking-tight'>
-            My App
-          </Link>
-          <Button variant='outline' asChild>
-            <Link to='/'>Back home</Link>
-          </Button>
-        </div>
-      </header>
-
-      <main className='container mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16'>
-        <div className='mb-8 space-y-2'>
-          <h1 className='text-3xl font-semibold tracking-tight'>
-            Your account
-          </h1>
-          <p className='text-muted-foreground'>
-            The profile connected to your current session.
-          </p>
-        </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{user.name}</CardTitle>
-            <CardDescription>Account information</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <dl className='grid gap-6 sm:grid-cols-2'>
-              <div className='space-y-1'>
-                <dt className='text-sm text-muted-foreground'>Email</dt>
-                <dd className='font-medium break-all'>{user.email}</dd>
-              </div>
-              <div className='space-y-1'>
-                <dt className='text-sm text-muted-foreground'>Email status</dt>
-                <dd>
-                  <Badge variant={user.emailVerified ? 'secondary' : 'outline'}>
-                    {user.emailVerified ? 'Verified' : 'Not verified'}
-                  </Badge>
-                </dd>
-              </div>
-              <div className='space-y-1 sm:col-span-2'>
-                <dt className='text-sm text-muted-foreground'>Registered</dt>
-                <dd className='font-medium'>{createdAt}</dd>
-              </div>
-            </dl>
-          </CardContent>
-        </Card>
-      </main>
-    </div>
+    <DeskShell book={book} actions={actions}>
+      <Outlet />
+    </DeskShell>
   );
 }
